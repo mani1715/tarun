@@ -124,26 +124,22 @@ export const SymptomChecker = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await axios.post(`${API}/symptoms`, {
+      // Submit symptoms to backend
+      await axios.post(`${API}/symptoms`, {
         symptoms: symptoms,
       });
 
-      toast.success("Symptoms submitted successfully!");
+      toast.success("Analyzing your symptoms...");
       
-      // Reset form
-      setSymptoms([]);
-      setCurrentSymptom("");
-      setCurrentSeverity(null);
+      // Navigate to results page with symptoms data
+      navigate("/results", { state: { symptoms: symptoms } });
       
-      // Here you would navigate to the next step or show a confirmation
-      console.log("Submission response:", response.data);
     } catch (error) {
       console.error("Error submitting symptoms:", error);
       setError(
         error.response?.data?.detail ||
           "Failed to submit symptoms. Please try again."
       );
-    } finally {
       setIsSubmitting(false);
     }
   };

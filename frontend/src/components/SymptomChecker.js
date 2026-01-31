@@ -319,14 +319,14 @@ export const SymptomChecker = () => {
             data-testid="submit-symptoms-button"
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="w-full bg-sage text-white hover:bg-sage-dark rounded-full px-8 py-6 text-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-medical-primary text-white hover:bg-healthcare-blue-dark rounded-full px-8 py-6 text-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
-              "Submitting..."
+              "Analyzing Symptoms..."
             ) : (
               <>
                 <CheckCircle2 className="w-5 h-5 mr-2" />
-                Continue to Next Step
+                Analyze My Symptoms
               </>
             )}
           </Button>

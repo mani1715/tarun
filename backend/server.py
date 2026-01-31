@@ -139,6 +139,121 @@ async def get_symptom_submissions():
     return submissions
 
 
+# Disease Prediction Route
+@api_router.post("/predict-diseases", response_model=DiseasePredictionResponse)
+async def predict_diseases(input: DiseasePredictionRequest):
+    """
+    Predict top 3 diseases based on symptoms using AI analysis.
+    Returns diseases ranked by confidence percentage.
+    """
+    if not input.symptoms or len(input.symptoms) == 0:
+        raise HTTPException(status_code=400, detail="At least one symptom is required")
+    
+    try:
+        # Get API key from environment
+        api_key = os.environ.get('EMERGENT_LLM_KEY')
+        if not api_key:
+            raise HTTPException(status_code=500, detail="LLM API key not configured")
+        
+        # Create session ID for this prediction
+        session_id = str(uuid.uuid4())
+        
+        # Prepare symptom data for AI analysis
+        symptom_text = []
+        for symptom in input.symptoms:
+            symptom_text.append(f"- {symptom.name} (severity: {symptom.severity})")
+        
+        symptoms_formatted = "\n".join(symptom_text)
+        
+        # System message to guide AI behavior
+        system_message = """You are a medical AI assistant that helps predict possible diseases based on symptoms. 
+Your role is to analyze symptoms and provide the top 3 most likely diseases with confidence percentages.
+
+IMPORTANT:
+- Return ONLY valid JSON format
+- Provide exactly 3 diseases
+- Confidence should be realistic percentages (0-100)
+- Use clear, human-readable disease names
+- Consider symptom severity in your analysis
+- Be conservative with confidence levels
+
+Return format:
+{
+  "diseases": [
+    {"name": "Disease Name", "confidence": 75.5, "rank": 1},
+    {"name": "Disease Name", "confidence": 60.2, "rank": 2},
+    {"name": "Disease Name", "confidence": 45.8, "rank": 3}
+  ]
+}"""
+        
+        # Create prompt for disease prediction
+        user_prompt = f"""Based on the following symptoms, predict the top 3 most likely diseases with confidence percentages.
+
+Symptoms:
+{symptoms_formatted}
+
+Analyze these symptoms carefully, considering their severity levels. Return your prediction as JSON only."""
+        
+        # Initialize LLM chat
+        chat = LlmChat(
+            api_key=api_key,
+            session_id=session_id,
+            system_message=system_message
+        ).with_model("openai", "gpt-5.2")
+        
+        # Send message and get prediction
+        user_message = UserMessage(text=user_prompt)
+        response = await chat.send_message(user_message)
+        
+        # Parse AI response
+        try:
+            # Extract JSON from response
+            response_text = response.strip()
+            
+            # Try to find JSON in the response
+            if "```json" in response_text:
+                json_start = response_text.find("```json") + 7
+                json_end = response_text.find("```", json_start)
+                response_text = response_text[json_start:json_end].strip()
+            elif "```" in response_text:
+                json_start = response_text.find("```") + 3
+                json_end = response_text.find("```", json_start)
+                response_text = response_text[json_start:json_end].strip()
+            
+            prediction_data = json.loads(response_text)
+            
+            # Validate and create disease objects
+            diseases = []
+            for i, disease_data in enumerate(prediction_data.get("diseases", [])[:3]):
+                disease = Disease(
+                    name=disease_data.get("name", "Unknown"),
+                    confidence=float(disease_data.get("confidence", 0)),
+                    rank=i + 1
+                )
+                diseases.append(disease)
+            
+            # Ensure we have exactly 3 diseases
+            if len(diseases) < 3:
+                raise ValueError("AI did not return 3 diseases")
+            
+            return DiseasePredictionResponse(diseases=diseases)
+            
+        except (json.JSONDecodeError, ValueError, KeyError) as e:
+            logger.error(f"Failed to parse AI response: {e}")
+            logger.error(f"Response was: {response}")
+            raise HTTPException(
+                status_code=500, 
+                detail="Failed to parse disease predictions from AI"
+            )
+    
+    except Exception as e:
+        logger.error(f"Error predicting diseases: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to predict diseases: {str(e)}"
+        )
+
+
 # Include the router in the main app
 app.include_router(api_router)
 

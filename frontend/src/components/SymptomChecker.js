@@ -254,7 +254,7 @@ export const SymptomChecker = () => {
             <Button
               data-testid="add-symptom-button"
               onClick={handleAddSymptom}
-              className="w-full bg-sage text-white hover:bg-sage-dark rounded-full px-6 py-6 text-lg font-medium transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+              className="w-full bg-healthcare-green text-white hover:bg-healthcare-green-dark rounded-full px-6 py-6 text-lg font-medium transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
             >
               <Plus className="w-5 h-5 mr-2" />
               {editingIndex !== null ? "Update Symptom" : "Add Symptom"}

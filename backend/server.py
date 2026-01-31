@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -28,7 +28,7 @@ api_router = APIRouter(prefix="/api")
 
 # Define Models
 class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
+    model_config = ConfigDict(extra="ignore")
     
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     client_name: str
@@ -37,10 +37,27 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+
+# Symptom Models
+class Symptom(BaseModel):
+    name: str
+    severity: str
+
+class SymptomSubmission(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    symptoms: List[Symptom]
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class SymptomSubmissionCreate(BaseModel):
+    symptoms: List[Symptom]
+
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Multi Disease Detection API"}
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
@@ -65,6 +82,46 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+
+# Symptom Routes
+@api_router.post("/symptoms", response_model=SymptomSubmission)
+async def submit_symptoms(input: SymptomSubmissionCreate):
+    if not input.symptoms or len(input.symptoms) == 0:
+        raise HTTPException(status_code=400, detail="At least one symptom is required")
+    
+    # Validate severity levels
+    valid_severities = ["mild", "medium", "severe"]
+    for symptom in input.symptoms:
+        if symptom.severity.lower() not in valid_severities:
+            raise HTTPException(
+                status_code=400, 
+                detail=f"Invalid severity level: {symptom.severity}. Must be mild, medium, or severe"
+            )
+    
+    submission_dict = input.model_dump()
+    submission_obj = SymptomSubmission(**submission_dict)
+    
+    # Convert to dict and serialize datetime to ISO string for MongoDB
+    doc = submission_obj.model_dump()
+    doc['timestamp'] = doc['timestamp'].isoformat()
+    
+    # Store in MongoDB
+    _ = await db.symptom_submissions.insert_one(doc)
+    
+    return submission_obj
+
+@api_router.get("/symptoms", response_model=List[SymptomSubmission])
+async def get_symptom_submissions():
+    submissions = await db.symptom_submissions.find({}, {"_id": 0}).to_list(1000)
+    
+    # Convert ISO string timestamps back to datetime objects
+    for submission in submissions:
+        if isinstance(submission['timestamp'], str):
+            submission['timestamp'] = datetime.fromisoformat(submission['timestamp'])
+    
+    return submissions
+
 
 # Include the router in the main app
 app.include_router(api_router)

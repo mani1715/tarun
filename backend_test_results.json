@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-01-31T03:25:36.108203",
+  "total_tests": 7,
+  "passed_tests": 7,
+  "success_rate": "100.0%",
+  "test_results": [
+    {
+      "test_name": "API Root Endpoint",
+      "success": true,
+      "details": "Status: 200, Message: Multi Disease Detection API",
+      "response_data": null
+    },
+    {
+      "test_name": "Submit Valid Symptoms",
+      "success": true,
+      "details": "Symptoms submitted successfully with ID: fbba5b79-3872-4395-bbdd-6fc6ce840c07",
+      "response_data": null
+    },
+    {
+      "test_name": "Get Symptoms",
+      "success": true,
+      "details": "Retrieved 2 symptom submissions",
+      "response_data": null
+    },
+    {
+      "test_name": "Empty Symptoms Validation",
+      "success": true,
+      "details": "Correctly rejected empty symptoms: At least one symptom is required",
+      "response_data": null
+    },
+    {
+      "test_name": "Invalid Severity Validation",
+      "success": true,
+      "details": "Correctly rejected invalid severity: Invalid severity level: extreme. Must be mild, medium, or severe",
+      "response_data": null
+    },
+    {
+      "test_name": "Case Insensitive Severity",
+      "success": true,
+      "details": "Successfully accepted mixed case severity levels",
+      "response_data": null
+    },
+    {
+      "test_name": "Malformed Request Handling",
+      "success": true,
+      "details": "Correctly rejected malformed JSON with status 422",
+      "response_data": null
+    }
+  ]
+}

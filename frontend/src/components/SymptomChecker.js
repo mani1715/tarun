@@ -229,7 +229,7 @@ export const SymptomChecker = () => {
 
             {/* Severity Selector */}
             <div>
-              <label className="block text-warmText-primary font-semibold text-sm uppercase tracking-wider mb-3">
+              <label className="block text-medical-text font-semibold text-sm uppercase tracking-wider mb-3">
                 How severe is it?
               </label>
               <div className="grid grid-cols-3 gap-3">
@@ -241,7 +241,7 @@ export const SymptomChecker = () => {
                     className={`py-4 px-4 rounded-xl border-2 font-medium capitalize transition-all duration-200 ${
                       currentSeverity === severity
                         ? getSeverityColor(severity) + " border-current"
-                        : "bg-white border-[#E8E6DF] text-warmText-secondary hover:bg-cream-subtle"
+                        : "bg-white border-medical-border text-medical-textSecondary hover:bg-medical-background"
                     }`}
                   >
                     {severity}

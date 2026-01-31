@@ -64,6 +64,32 @@ module.exports = {
           secondary: "#5C6F64",
           muted: "#8C9E94",
         },
+        // Healthcare UI colors - soft blues and greens
+        healthcare: {
+          blue: {
+            light: "#E3F2FD",
+            DEFAULT: "#42A5F5",
+            dark: "#1976D2",
+          },
+          green: {
+            light: "#E8F5E9",
+            DEFAULT: "#66BB6A",
+            dark: "#388E3C",
+          },
+          teal: {
+            light: "#E0F2F1",
+            DEFAULT: "#26A69A",
+            dark: "#00796B",
+          },
+        },
+        medical: {
+          primary: "#2196F3",
+          secondary: "#4CAF50",
+          background: "#F5F9FC",
+          text: "#263238",
+          textSecondary: "#546E7A",
+          border: "#CFD8DC",
+        },
       },
       fontFamily: {
         heading: ["Manrope", "sans-serif"],

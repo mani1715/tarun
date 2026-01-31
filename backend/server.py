@@ -56,6 +56,20 @@ class SymptomSubmissionCreate(BaseModel):
     symptoms: List[Symptom]
 
 
+# Disease Prediction Models
+class Disease(BaseModel):
+    name: str
+    confidence: float  # Percentage from 0-100
+    rank: int  # 1, 2, or 3
+
+class DiseasePredictionRequest(BaseModel):
+    symptoms: List[Symptom]
+
+class DiseasePredictionResponse(BaseModel):
+    diseases: List[Disease]
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():

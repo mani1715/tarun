@@ -187,11 +187,11 @@ export const SymptomChecker = () => {
         </Alert>
 
         {/* Main Input Card */}
-        <Card className="bg-white rounded-2xl border border-[#E8E6DF] p-6 md:p-8 shadow-sm mb-6">
+        <Card className="bg-white rounded-2xl border border-medical-border p-6 md:p-8 shadow-sm mb-6">
           <div className="space-y-6">
             {/* Symptom Input */}
             <div>
-              <label className="block text-warmText-primary font-semibold text-sm uppercase tracking-wider mb-2">
+              <label className="block text-medical-text font-semibold text-sm uppercase tracking-wider mb-2">
                 What symptom are you experiencing?
               </label>
               <div className="relative">

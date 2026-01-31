@@ -272,8 +272,8 @@ export const SymptomChecker = () => {
 
         {/* Added Symptoms List */}
         {symptoms.length > 0 && (
-          <Card className="bg-white rounded-2xl border border-[#E8E6DF] p-6 md:p-8 shadow-sm mb-6">
-            <h3 className="font-heading font-semibold text-xl text-warmText-primary mb-4">
+          <Card className="bg-white rounded-2xl border border-medical-border p-6 md:p-8 shadow-sm mb-6">
+            <h3 className="font-heading font-semibold text-xl text-medical-text mb-4">
               Your Symptoms ({symptoms.length})
             </h3>
             <div className="space-y-3">

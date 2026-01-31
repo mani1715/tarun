@@ -162,19 +162,24 @@ export const SymptomChecker = () => {
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 md:mb-12">
-          <h1 className="font-heading font-semibold text-4xl md:text-5xl text-warmText-primary mb-4 tracking-tight">
-            How are you feeling?
+          <div className="mb-4">
+            <span className="inline-block px-4 py-2 bg-healthcare-blue-light text-healthcare-blue-dark rounded-full text-sm font-semibold mb-3">
+              Multi Disease Detection
+            </span>
+          </div>
+          <h1 className="font-heading font-semibold text-4xl md:text-5xl text-medical-text mb-4 tracking-tight">
+            How are you feeling today?
           </h1>
-          <p className="text-lg text-warmText-secondary leading-relaxed">
-            Tell us about your symptoms and we'll help guide you
+          <p className="text-lg text-medical-textSecondary leading-relaxed">
+            Tell us about your symptoms and we'll help identify potential conditions
           </p>
         </div>
 
         {/* Disclaimer Banner */}
-        <Alert className="mb-8 bg-sage-light border-sage/20">
-          <AlertCircle className="h-5 w-5 text-sage" />
-          <AlertDescription className="text-warmText-secondary">
-            <strong className="text-warmText-primary">Important:</strong> This
+        <Alert className="mb-8 bg-blue-50 border-healthcare-blue/30">
+          <AlertCircle className="h-5 w-5 text-healthcare-blue-dark" />
+          <AlertDescription className="text-medical-text">
+            <strong className="text-healthcare-blue-dark">Important:</strong> This
             tool provides AI-assisted information only and is not a medical
             diagnosis. Always consult a healthcare professional for medical
             advice.

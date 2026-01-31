@@ -158,7 +158,7 @@ export const SymptomChecker = () => {
   };
 
   return (
-    <div className="min-h-screen bg-cream py-8 px-4 md:py-16">
+    <div className="min-h-screen bg-medical-background py-8 px-4 md:py-16">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8 md:mb-12">

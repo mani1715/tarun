@@ -214,7 +214,7 @@ export const SymptomChecker = () => {
                         key={index}
                         data-testid={`suggestion-${index}`}
                         onClick={() => handleSelectSuggestion(suggestion)}
-                        className="w-full text-left px-4 py-3 hover:bg-sage-light transition-colors text-warmText-primary"
+                        className="w-full text-left px-4 py-3 hover:bg-healthcare-blue-light transition-colors text-medical-text"
                       >
                         {suggestion}
                       </button>
@@ -222,7 +222,7 @@ export const SymptomChecker = () => {
                   </div>
                 )}
               </div>
-              <p className="text-sm text-warmText-muted mt-2">
+              <p className="text-sm text-medical-textSecondary mt-2">
                 It's okay if you're not sure, just describe it the best you can
               </p>
             </div>

@@ -202,12 +202,12 @@ export const SymptomChecker = () => {
                   value={currentSymptom}
                   onChange={(e) => setCurrentSymptom(e.target.value)}
                   placeholder="e.g., Headache, Fever, Cough..."
-                  className="bg-white border-2 border-[#E8E6DF] focus:border-sage focus:ring-4 focus:ring-sage/10 rounded-xl px-4 py-4 text-lg placeholder:text-[#8C9E94] transition-all duration-200"
+                  className="bg-white border-2 border-medical-border focus:border-medical-primary focus:ring-4 focus:ring-healthcare-blue/10 rounded-xl px-4 py-4 text-lg placeholder:text-medical-textSecondary transition-all duration-200"
                 />
                 {showSuggestions && filteredSuggestions.length > 0 && (
                   <div
                     data-testid="symptom-suggestions"
-                    className="absolute z-10 w-full mt-2 bg-white border border-[#E8E6DF] rounded-xl shadow-lg max-h-60 overflow-y-auto"
+                    className="absolute z-10 w-full mt-2 bg-white border border-medical-border rounded-xl shadow-lg max-h-60 overflow-y-auto"
                   >
                     {filteredSuggestions.map((suggestion, index) => (
                       <button
